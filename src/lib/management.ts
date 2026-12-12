@@ -9,7 +9,7 @@ export type ManagementRequest = {
 };
 export type ManagementContext = { profile: string; accountId: string };
 const viewSchema = z.object({
-  settings: z.record(z.unknown()).optional(),
+  settings: z.record(z.string(), z.unknown()).optional(),
   domains: z
     .array(
       z.object({

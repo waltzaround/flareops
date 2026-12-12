@@ -64,7 +64,7 @@ export const resourceSchema = z.object({
   proxied: z.boolean().optional(),
   ttl: z.number().optional(),
   zoneId: z.string().optional(),
-  metadata: z.record(z.unknown()).optional(),
+  metadata: z.record(z.string(), z.unknown()).optional(),
 });
 export type Resource = z.infer<typeof resourceSchema>;
 export type Account = {

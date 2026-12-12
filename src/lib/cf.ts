@@ -48,7 +48,7 @@ export function normalizeResources(
     raw = (raw as { buckets: unknown }).buckets;
   if (raw && typeof raw === "object" && "items" in raw)
     raw = (raw as { items: unknown }).items;
-  const array = z.array(z.record(z.unknown())).parse(raw);
+  const array = z.array(z.record(z.string(), z.unknown())).parse(raw);
   return array.map((r) =>
     resourceSchema.parse({
       id:
@@ -374,7 +374,7 @@ export const authAction = (
 
 export const workerTraffic = async (profile: string, accountId: string) => {
   const schema = z.object({
-    requests: z.record(z.number().finite().nonnegative()),
+    requests: z.record(z.string(), z.number().finite().nonnegative()),
     bandwidthBytes: z.number().finite().nonnegative().nullable().default(null),
     averageWallTimeMs: z
       .number()

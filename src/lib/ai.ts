@@ -51,7 +51,7 @@ export function normalizeAIItems(data: unknown): AIItem[] {
       object;
   }
   return z
-    .array(z.record(z.unknown()))
+    .array(z.record(z.string(), z.unknown()))
     .parse(raw)
     .map((r) => {
       const id = r.id ?? r.uuid ?? r.name;

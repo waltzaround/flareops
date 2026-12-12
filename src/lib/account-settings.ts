@@ -80,12 +80,12 @@ export function normalizeAccountRows(
   label: string,
 ): AccountRow[] {
   return z
-    .array(z.record(z.unknown()))
+    .array(z.record(z.string(), z.unknown()))
     .parse(unwrap(data))
     .map((row) => {
-      const user = z.record(z.unknown()).safeParse(row.user).data ?? {};
-      const actor = z.record(z.unknown()).safeParse(row.actor).data ?? {};
-      const action = z.record(z.unknown()).safeParse(row.action).data ?? {};
+      const user = z.record(z.string(), z.unknown()).safeParse(row.user).data ?? {};
+      const actor = z.record(z.string(), z.unknown()).safeParse(row.actor).data ?? {};
+      const action = z.record(z.string(), z.unknown()).safeParse(row.action).data ?? {};
       const roles = Array.isArray(row.roles)
         ? row.roles
             .map((role) =>

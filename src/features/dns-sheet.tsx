@@ -74,14 +74,14 @@ export function DnsSheet({
     }
     if (
       type === "A" &&
-      !z.string().ip({ version: "v4" }).safeParse(content).success
+      !z.ipv4().safeParse(content).success
     ) {
       setError("Enter a valid IPv4 address.");
       return;
     }
     if (
       type === "AAAA" &&
-      !z.string().ip({ version: "v6" }).safeParse(content).success
+      !z.ipv6().safeParse(content).success
     ) {
       setError("Enter a valid IPv6 address.");
       return;

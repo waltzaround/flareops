@@ -63,7 +63,7 @@ export const logpushJobsSchema = z.array(
     error_message: z.string().nullish(),
   }),
 );
-export const logRowsSchema = z.array(z.record(z.unknown()));
+export const logRowsSchema = z.array(z.record(z.string(), z.unknown()));
 export type TraceStep = {
   name?: string;
   description?: string;

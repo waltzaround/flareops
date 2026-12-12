@@ -37,7 +37,7 @@ const rowSchema = z.object({
     })
     .nullish(),
   versions: z.array(z.object({ version_id: z.string() })).optional(),
-  annotations: z.record(z.string()).optional(),
+  annotations: z.record(z.string(), z.string()).optional(),
 });
 export function normalizeDeployments(
   data: unknown,
